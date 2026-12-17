@@ -1,22 +1,31 @@
 [user]
 name = "Eva Pace"
-email = "eba.pachi@gmail.com"
+email = "arionkoder_eva.pace@iseatz.com"
 
 [ui]
-editor = "nvim"
+editor = "codium --wait"
 # # list is not supported yet (LET'S CONTRIBUTE!)
 # default-command = ["log"]
 # default-command = "foo"
-default-command = ["log", "-r", "::@", "-l", "5"]
 # default-command = ["foo", "-r", "::@"]
 # default-command = "log"
 # just to make the hints shut the fuck up
 # builtin diff editor rules btw
+# default-command = ["log", "-r", "::@", "-n", "5"]
+# diff-editor = ":builtin"
+
+default-command = "show"
+color = "auto"
+# diff-editor = "nvimdiff"
+merge-editor = "nvim -f -c \"Gvdiffsplit!\""
 diff-editor = ":builtin"
 
+# [revset-aliases]
+# # this makes main mutable muahahaha
+# 'immutable_heads()' = 'tags()'
+
 [revset-aliases]
-# this makes main mutable muahahaha
-'immutable_heads()' = 'tags()'
+'immutable_heads()' = 'none()'
 
 # [snapshot]
 # max-new-file-size = "4194304" # 4MiB (1024 * 1024 * 4)
@@ -25,8 +34,37 @@ diff-editor = ":builtin"
 d = ["describe"]
 r = ["rebase"]
 s = ["split"]
-foo = [ "log", "--reversed" ]
 bsm = ["branch", "set", "main", "-r"]
 bs = ["branch", "set"]
-hug = ["move", "--from", "@", "--to", "@-"]
+hug = ["squash", "--from", "@", "--to", "@-"]
 birth = ["init", "--git-repo=."]
+
+
+# [aliases]
+b = ["bookmark"]
+chocolate = ["git", "init", "--colocate"]
+sb = ["bookmark", "set", "-B", "-r", "@-"]
+smb = ["bookmark", "set", "-B", "-r", "@-", "main"]
+# d = ["describe"]
+da = ["describe", "@-"]
+e = ["edit"]
+ep = ["edit", "@-"]
+en = ["edit", "@+"]
+get = ["git", "fetch"]
+getu = ["git", "fetch", "--remote", "upstream"]
+push = ["git", "push"]
+pm = ["git", "push", "-b", "main"]
+h = ["abandon"]
+la = ["log", "-r", "::@"]
+ls = ["log", "-s"]
+nah = ["new", "@-"]
+nm = ["new", "main"]
+# r = ["rebase"]
+rr = ["rebase", "-r"]
+ra = ["rebase", "-s", "@"]
+rs = ["rebase", "-s"]
+# s = ["split"]
+sq = ["squash"]
+mf = ["squash", "-i", "--from"]
+mt = ["squash", "-i", "--to"]
+stat = ["show", "--stat"]
